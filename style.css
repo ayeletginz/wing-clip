@@ -69,3 +69,4 @@ dt{font-weight:700;margin-top:16px}dd{white-space:pre-wrap;color:var(--mute);ove
 @media(min-width:700px){.who{grid-template-columns:1fr 1fr}.q{padding-top:72px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 #arw path:first-child{fill:currentColor}
+.done>.pay{margin-top:28px;padding:18px 20px;border:1px solid rgb(173 225 253/.4);border-radius:14px;background:rgb(20 31 39/.55);font-size:17px}
