@@ -4,7 +4,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{background:var(--ink);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:28px}
-body{isolation:isolate;color:var(--cloud);font:400 17px/1.6 "Noto WING",system-ui,sans-serif;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}
+body{min-height:100svh;isolation:isolate;color:var(--cloud);font:400 17px/1.6 "Noto WING",system-ui,sans-serif;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}
 body::after{content:"";position:absolute;inset:auto 0 0;height:min(1000px,100%);z-index:-1;opacity:.6;pointer-events:none;background:linear-gradient(180deg,var(--ink),rgb(20 31 39/.35) 50%,rgb(20 31 39/.55)),url("assets/glow-curve.jpg") center/cover}
 .wrap{width:100%;max-width:680px;margin:0 auto;padding-inline:24px}
 .progress{position:fixed;inset:0 0 auto;height:4px;z-index:9;pointer-events:none}
@@ -24,8 +24,8 @@ h1{font-size:clamp(54px,16vw,104px);font-weight:800;line-height:1.02;letter-spac
 .ring-b{width:90px;height:90px;top:120px;right:-30px;border-color:rgb(253 72 14/.6)}
 .hero-arrow{position:absolute;z-index:-1;width:min(70%,520px);aspect-ratio:178.24/79.63;left:max(9%,calc(50% - 480px));top:17%;animation:rise 1.5s var(--ease) .15s both}
 .hero-arrow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.g1{fill:#3f86c9;filter:blur(22px)}.g2{fill:var(--sky);filter:blur(7px)}.core{fill:#e4f5ff;filter:blur(1.2px)}
-@keyframes rise{from{clip-path:inset(-60% 130% -60% -30%)}to{clip-path:inset(-60% -30% -60% -30%)}}
+.g1{color:#3f86c9;filter:blur(22px)}.g2{color:var(--sky);filter:blur(7px)}.core{color:#e4f5ff;filter:blur(1.2px)}
+@keyframes rise{from{clip-path:inset(-60% 160% -60% -900%)}to{clip-path:inset(-60% -30% -60% -900%)}}
 .btn-ghost{display:inline-flex;align-items:center;min-height:50px;padding:10px 30px;border:1px solid rgb(173 225 253/.5);border-radius:99px;background:rgb(20 31 39/.4);color:inherit;font-weight:600;text-decoration:none;transition:background .25s,border-color .25s}
 .btn-ghost:hover{background:rgb(173 225 253/.14);border-color:var(--sky)}
 
@@ -48,8 +48,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--sky);background:rgb(3
 .end{padding:60px 0 24px}
 .end>p:first-child{font-size:18px;margin-bottom:26px}
 .end .err{margin-bottom:16px;font-size:16px}
-.btn-send{position:relative;width:100%;min-height:72px;border:0;border-radius:99px;cursor:pointer;background:linear-gradient(115deg,var(--sky),var(--blue));color:var(--ink);font:800 21px/1.2 "Noto WING",sans-serif;box-shadow:0 18px 40px -18px rgb(95 168 230/.9);transition:transform .3s var(--ease),filter .3s}
-.btn-send svg{position:absolute;left:24px;top:50%;width:38px;height:17px;margin-top:-8px;fill:var(--flame);transition:transform .4s var(--ease)}
+.btn-send{position:relative;overflow:hidden;width:100%;min-height:72px;border:0;border-radius:99px;cursor:pointer;background:linear-gradient(115deg,var(--sky),var(--blue));color:var(--ink);font:800 21px/1.2 "Noto WING",sans-serif;box-shadow:0 18px 40px -18px rgb(95 168 230/.9);transition:transform .3s var(--ease),filter .3s}
+.btn-send svg{overflow:visible;position:absolute;left:24px;top:50%;width:38px;height:17px;margin-top:-8px;color:var(--flame);transition:transform .4s var(--ease)}
 .btn-send:hover{filter:brightness(1.06)}.btn-send:hover svg{transform:translate(4px,-3px)}
 .btn-send:active{transform:scale(.98)}
 .btn-send:disabled{cursor:wait;opacity:.75}
@@ -57,7 +57,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--sky);background:rgb(3
 .small{text-align:center;color:var(--mute);font-size:14px;margin-top:16px}
 
 .done{min-height:84svh;display:flex;flex-direction:column;justify-content:center;padding-block:60px;outline:none}
-.done-arrow{width:150px;height:67px;fill:var(--sky);filter:drop-shadow(0 0 16px rgb(95 168 230/.9));margin-bottom:30px;animation:rise 1.2s var(--ease) both}
+.done-arrow{width:150px;height:67px;color:var(--sky);overflow:visible;filter:drop-shadow(0 0 16px rgb(95 168 230/.9));margin-bottom:30px;animation:rise 1.2s var(--ease) both}
 .done h2{font-size:clamp(40px,11vw,64px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .done>p{font-size:19px;margin-top:16px}
 details{margin-top:34px;border-top:1px solid var(--line);padding-top:8px}
@@ -68,3 +68,4 @@ dt{font-weight:700;margin-top:16px}dd{white-space:pre-wrap;color:var(--mute);ove
 .foot img{height:22px;width:auto}
 @media(min-width:700px){.who{grid-template-columns:1fr 1fr}.q{padding-top:72px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#arw path:first-child{fill:currentColor}
