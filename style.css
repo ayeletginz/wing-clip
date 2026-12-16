@@ -1,0 +1,70 @@
+@font-face{font-family:"Noto WING";src:url("assets/noto-hebrew.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#141f27;--navy:#213d64;--sky:#ade1fd;--flame:#fd480e;--cloud:#eff1f7;--mute:#a9bbca;--blue:#5fa8e6;--line:rgb(173 225 253/.2);
+--grad:linear-gradient(110deg,#fff 0%,#ade1fd 55%,#5fa8e6 100%);--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--ink);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:28px}
+body{isolation:isolate;color:var(--cloud);font:400 17px/1.6 "Noto WING",system-ui,sans-serif;overflow-x:hidden;position:relative;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:absolute;inset:auto 0 0;height:min(1000px,100%);z-index:-1;opacity:.6;pointer-events:none;background:linear-gradient(180deg,var(--ink),rgb(20 31 39/.35) 50%,rgb(20 31 39/.55)),url("assets/glow-curve.jpg") center/cover}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding-inline:24px}
+.progress{position:fixed;inset:0 0 auto;height:4px;z-index:9;pointer-events:none}
+.progress span{display:block;height:100%;background:linear-gradient(115deg,var(--sky),var(--blue));transform-origin:right;transform:scaleX(0);transition:transform .6s var(--ease)}
+.eyebrow{font-size:15px;font-weight:600;color:var(--sky)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.hero{position:relative;min-height:100svh;display:flex;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20px;z-index:-2;background:linear-gradient(180deg,rgb(20 31 39/.1),rgb(20 31 39/.3) 55%,var(--ink)),url("assets/glow-blur.jpg") center/cover}
+.hero .wrap{display:flex;flex-direction:column;padding-block:26px 36px}
+.logo{height:30px;width:auto;align-self:flex-start}
+.hero-body{margin-top:auto}
+h1{font-size:clamp(54px,16vw,104px);font-weight:800;line-height:1.02;letter-spacing:-.025em;margin:8px 0 18px}
+.note{font-size:19px;max-width:32ch;margin-bottom:26px}
+.ring{position:absolute;z-index:-1;border-radius:50%;border:1.5px solid rgb(173 225 253/.35)}
+.ring-a{width:300px;height:300px;top:-90px;left:-120px}
+.ring-b{width:90px;height:90px;top:120px;right:-30px;border-color:rgb(253 72 14/.6)}
+.hero-arrow{position:absolute;z-index:-1;width:min(70%,520px);aspect-ratio:178.24/79.63;left:max(9%,calc(50% - 480px));top:17%;animation:rise 1.5s var(--ease) .15s both}
+.hero-arrow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.g1{fill:#3f86c9;filter:blur(22px)}.g2{fill:var(--sky);filter:blur(7px)}.core{fill:#e4f5ff;filter:blur(1.2px)}
+@keyframes rise{from{clip-path:inset(-60% 130% -60% -30%)}to{clip-path:inset(-60% -30% -60% -30%)}}
+.btn-ghost{display:inline-flex;align-items:center;min-height:50px;padding:10px 30px;border:1px solid rgb(173 225 253/.5);border-radius:99px;background:rgb(20 31 39/.4);color:inherit;font-weight:600;text-decoration:none;transition:background .25s,border-color .25s}
+.btn-ghost:hover{background:rgb(173 225 253/.14);border-color:var(--sky)}
+
+#form{padding-top:56px}
+.who{display:grid;gap:22px}
+label{display:block;font-weight:600}
+.who label{margin-bottom:8px}
+input,textarea{width:100%;font:inherit;font-size:18px;color:var(--cloud);background:rgb(33 61 100/.34);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;transition:border-color .25s,background .25s,box-shadow .25s}
+input{min-height:54px}
+textarea{display:block;min-height:116px;resize:none;overflow:hidden;line-height:1.6}
+input:hover,textarea:hover{border-color:rgb(173 225 253/.42)}
+input:focus,textarea:focus{outline:none;border-color:var(--sky);background:rgb(33 61 100/.6);box-shadow:0 0 0 4px rgb(173 225 253/.16)}
+[aria-invalid=true]{border-color:#ff8a61}
+.err{color:#ffa889;font-size:15px;margin-top:7px}
+.q{padding-top:60px}
+.q label{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;font-size:clamp(22px,5.6vw,28px);font-weight:700;line-height:1.32;margin-bottom:18px;text-wrap:pretty}
+.num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1.5px solid rgb(173 225 253/.5);font-size:17px;color:var(--sky);transition:all .4s var(--ease)}
+.q.filled .num{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.end{padding:60px 0 24px}
+.end>p:first-child{font-size:18px;margin-bottom:26px}
+.end .err{margin-bottom:16px;font-size:16px}
+.btn-send{position:relative;width:100%;min-height:72px;border:0;border-radius:99px;cursor:pointer;background:linear-gradient(115deg,var(--sky),var(--blue));color:var(--ink);font:800 21px/1.2 "Noto WING",sans-serif;box-shadow:0 18px 40px -18px rgb(95 168 230/.9);transition:transform .3s var(--ease),filter .3s}
+.btn-send svg{position:absolute;left:24px;top:50%;width:38px;height:17px;margin-top:-8px;fill:var(--flame);transition:transform .4s var(--ease)}
+.btn-send:hover{filter:brightness(1.06)}.btn-send:hover svg{transform:translate(4px,-3px)}
+.btn-send:active{transform:scale(.98)}
+.btn-send:disabled{cursor:wait;opacity:.75}
+:is(a,button,summary):focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.small{text-align:center;color:var(--mute);font-size:14px;margin-top:16px}
+
+.done{min-height:84svh;display:flex;flex-direction:column;justify-content:center;padding-block:60px;outline:none}
+.done-arrow{width:150px;height:67px;fill:var(--sky);filter:drop-shadow(0 0 16px rgb(95 168 230/.9));margin-bottom:30px;animation:rise 1.2s var(--ease) both}
+.done h2{font-size:clamp(40px,11vw,64px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.done>p{font-size:19px;margin-top:16px}
+details{margin-top:34px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--sky);font-weight:600;padding:12px 0}
+dt{font-weight:700;margin-top:16px}dd{white-space:pre-wrap;color:var(--mute);overflow-wrap:anywhere}
+.sent .hero{display:none}
+.foot{display:grid;justify-items:center;gap:8px;padding:44px 24px 36px;color:var(--mute);font-size:14px}
+.foot img{height:22px;width:auto}
+@media(min-width:700px){.who{grid-template-columns:1fr 1fr}.q{padding-top:72px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
