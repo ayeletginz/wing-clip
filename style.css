@@ -74,3 +74,4 @@ dt{font-weight:700;margin-top:16px}dd{white-space:pre-wrap;color:var(--mute);ove
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 #arw path:first-child{fill:currentColor}
 .done>.pay{margin-top:32px;padding-top:24px;font-size:15px;line-height:1.8;color:var(--mute);background:linear-gradient(to left,rgb(173 225 253/.35),transparent) top/100% 1px no-repeat}
+.btn-wa{align-self:flex-start;margin-top:18px;min-height:46px;padding:8px 24px;font-size:15px;font-weight:500;color:var(--sky);border-color:rgb(173 225 253/.35)}
